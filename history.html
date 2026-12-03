@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Stories, turning points and timelines from English history.">
+	<title>History — The English Story</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--ink: #292a27;
+			--muted: #6f716a;
+			--paper: #f7f5ef;
+			--card: #fffefa;
+			--line: #dedbd1;
+			--green: #435c4b;
+			--rust: #a3543d;
+            --blue: #3552a0;
+            --gold: #e2d636;
+            --white: #fff;
+			--serif: Georgia, "Times New Roman", serif;
+			--sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		}
+		* { box-sizing: border-box; }
+		body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+		a { color: inherit; }
+		.wrap { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+		.topbar { border-bottom: 1px solid var(--line); background: rgba(255,254,250,.8); }
+		.nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+		.brand { font: 700 1.1rem var(--serif); letter-spacing: .02em; text-decoration: none; }
+		.brand span { color: var(--rust); }
+		.links { display: flex; flex-wrap: wrap; gap: 25px; }
+		.links a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+		.links a:hover, .links a[aria-current="page"] { color: var(--ink); }
+		.hero { padding: 82px 0 74px; border-bottom: 1px solid var(--line); }
+		.eyebrow { color: var(--rust); font-size: .72rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+		h1, h2, h3, p { margin-top: 0; }
+		h1 { max-width: 760px; margin: 13px 0 18px; font: 500 clamp(3rem, 8vw, 6.4rem)/.98 var(--serif); letter-spacing: -.055em; }
+		.intro { max-width: 630px; color: var(--muted); font: 1.15rem/1.75 var(--serif); }
+		.hero-note { margin-top: 30px; color: var(--muted); font-size: .8rem; }
+		main { padding: 67px 0 80px; }
+		.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+		h2 { margin-bottom: 0; font: 500 clamp(2rem, 4vw, 3rem)/1.1 var(--serif); letter-spacing: -.035em; }
+		.section-heading p { max-width: 350px; margin: 0; color: var(--muted); font-size: .9rem; }
+		.feature { display: grid; grid-template-columns: 1.15fr .85fr; min-height: 340px; margin-bottom: 70px; border: 1px solid var(--line); background: var(--card); }
+		.feature-art { min-height: 300px; display: grid; place-items: center; padding: 30px; overflow: hidden; background: #d9dfd4; color: var(--green); }
+		.feature-art svg { width: min(100%, 480px); height: auto; }
+		.feature-copy { align-self: center; padding: clamp(26px, 5vw, 55px); }
+		.meta { color: var(--rust); font-size: .72rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+		.feature-copy h3 { margin: 12px 0; font: 500 clamp(1.8rem, 3vw, 2.5rem)/1.15 var(--serif); }
+		.feature-copy p { color: var(--muted); }
+		.read-link { display: inline-block; margin-top: 8px; color: var(--green); font-size: .88rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+		.stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 78px; }
+		.story { padding: 25px; border: 1px solid var(--line); background: var(--card); }
+		.story h3 { margin: 12px 0 9px; font: 500 1.45rem/1.2 var(--serif); }
+		.story p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+		.timeline-section { padding-top: 12px; }
+		.timeline-intro { max-width: 550px; margin: 12px 0 35px; color: var(--muted); }
+		.timeline { position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            padding-top: 24px; }
+		.timeline::before { position: absolute; top: 31px; right: 0; left: 0; height: 1px; background: var(--line); content: ""; }
+		.era { position: relative; padding: 28px 20px 0 0; }
+		.era::before { position: absolute; top: 1px; left: 0; width: 13px; height: 13px; border: 3px solid var(--paper); border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 1px var(--rust); content: ""; }
+		.era time { color: var(--rust); font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+		.era h3 { margin: 7px 0 6px; font: 500 1.15rem var(--serif); }
+		.era p { color: var(--muted); font-size: .83rem; }
+		footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .8rem; }
+		@media (max-width: 760px) {
+			.hero { padding: 60px 0; }
+			.feature { grid-template-columns: 1fr; }
+			.feature-art { min-height: 230px; }
+			.stories { grid-template-columns: 1fr; }
+			.section-heading { align-items: start; flex-direction: column; }
+			.timeline { grid-template-columns: 1fr; gap: 20px; padding: 0 0 0 22px; }
+			.timeline::before { top: 5px; bottom: 5px; left: 5px; width: 1px; height: auto; }
+			.era { padding: 0 0 0 12px; }
+			.era::before { top: 3px; left: -23px; }
+		}
+		@media (max-width: 480px) {
+			.wrap { width: min(100% - 30px, 1120px); }
+			.nav { align-items: flex-start; flex-direction: column; justify-content: center; padding: 17px 0; gap: 9px; }
+			.links { gap: 16px; }
+		}
+        /* ===== HEADER AND NAVIGATION ===== */
+header {
+  color: var(--blue);
+  background: var(--white);
+  border-bottom: 4px solid var(--gold);
+}
+
+.nav-wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 210px;
+  height: 110px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: #947600;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--blue);
+}
+/* Add inside <style> */
+        /* History photo gallery */
+        .history-photos {
+            margin-top: 64px;
+        }
+
+        .history-photos h2 {
+            margin-bottom: 20px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .photo-card {
+            margin: 0;
+            border: 1px solid var(--line);
+            background: var(--card);
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background: #e5e3dc;
+        }
+
+        .photo-card figcaption {
+            padding: 12px 15px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 760px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        .callout {
+      margin-bottom: 68px;
+      padding: 38px;
+      color: var(--white);
+      background: var(--blue);
+      border-left: 6px solid var(--gold);
+      border-radius: 5px;
+    }
+
+    .callout h2 { margin-top: 0; color: var(--gold); }
+	</style>
+</head>
+<body>
+	<header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="images/base.png" alt="Olentangy & Gold">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="events.html">Events</a>
+        <a href="history.html" aria-current="page">History</a>
+        <a href="member.html">Memberships</a>
+      </nav>
+    </div>
+  </header>
+
+	<section class="hero wrap" aria-labelledby="page-title">
+		<div class="eyebrow">A living past</div>
+		<h1 id="page-title">History of the OHS Track Team.</h1>
+		<p class="intro">The Olentangy High School track and field program (the Braves) grew out of the consolidated high school established in the early 1950s on Shanahan Road in the Olentangy Local School District near Columbus, Ohio, and competes in the Ohio High School Athletic Association (OHSAA) and Ohio Capital Conference (OCC). Over the decades—including as the district expanded and added sister high schools such as Olentangy Liberty, Olentangy Orange, and Olentangy Berlin—the Braves have produced top-10 all-time marks spanning from the 1980s through 2026 alongside recent state medalists and champions.</p>
+		<p class="hero-note">FIELD NOTES · PEOPLE · PLACES · TURNING POINTS</p>
+	</section>
+
+	<main class="wrap">
+		
+
+		<section class="timeline-section" id="timeline" aria-labelledby="timeline-heading">
+			<div class="eyebrow">A quick passage through time</div>
+			<h2 id="timeline-heading">Program TimeLine & Milestones</h2>
+			<p class="timeline-intro">Following the highlights</p>
+			<div class="timeline" aria-label="Timeline of English history">
+				<article class="era">
+					<time>(1950s–1960s)</time>
+					<h3>School Consolidation & Origins</h3>
+					<p> Following local school consolidations starting in 1911, a consolidated Olentangy High School opened on Shanahan Road in the early 1950s for grades 9–12, anchoring high school athletics in the area as district enrollment and facilities expanded over the next two decades.</p>
+				</article>
+				<article class="era">
+					<time>(1980–2026)</time>
+					<h3>Multi-Era Sprint & Relay Depth </h3>
+					<p> All-time school top-10 lists on Athletic.net reflect multi-decade competitiveness—from sprint marks dating back to 1980 (such as John Austin's 11.1h in the 100m) and 1992 (Jaff West's 22.38 in the 200m) through standouts in the 2000s and 2010s (including Bryce Cheek, Colin McShane, Jarren Williams, and Monte Davis) and into the 2024–2026 seasons.</p>
+				</article>
+				<article class="era">
+					<time>(2023–2025)</time>
+					<h3>Recent OHSAA State Meet Highlights </h3>
+					<p>• 2023: Chayla R. won the Girls High Jump state title, while Hugh J. placed as state runner-up in the 800m, CJ S. finished as state runner-up in the Discus, the 4x800m relay took 4th, and the 4x400m relay took 8th.
+                       <br> • 2025: CJ S. captured the Boys Discus Throw state championship, Chayla R. placed as state runner-up in the Girls High Jump, Joaquin L. took 3rd in the long jump, and the boys 4x400m relay placed 4th as the Olentangy boys finished 5th in the state team standings.</p>
+				</article>
+				
+			</div>
+		</section>
+                <!-- Insert after </section> for the timeline and before </main> -->
+                <section class="history-photos" aria-labelledby="photos-heading">
+                    <h2 id="photos-heading">Moments from the Team</h2>
+                    <div class="photo-grid">
+                        <figure class="photo-card">
+                            <img src="images/history-1.jpg" alt="Track team photo from a past season">
+                        </figure>
+                        <figure class="photo-card">
+                            <img src="images/history-2.jpg" alt="Athletes competing at a track meet">
+                        </figure>
+                        <figure class="photo-card">
+                            <img src="images/history-3.jpg" alt="Track teammates together after an event">
+                        </figure>
+                    </div>
+                </section>
+	</main>
+	<section class="callout">
+      <h2>Citations</h2>
+      <p>
+        <br>Images:<br>
+        1. Olentangy Local School District. “Congratulations to All of the Track and Field Athletes That Competed at the Division...” Facebook, [date not available], https://www.facebook.com/olentangyschools/posts/congratulations-to-all-of-the-track-and-field-athletes-that-competed-at-the-divi/648493657318403/. <br>
+        2. Olentangy Local School District. “Olentangy Is Home to Four State Champions Following the OHSAA Division 1 State T...” Facebook, [date not available], https://www.facebook.com/olentangyschools/posts/olentangy-is-home-to-four-state-champions-following-the-ohsaa-division-1-state-t/1148126974021733/.<br>
+        3. Johnson, K. “History Made: Pickerington North Girls 4x400 Relay Wins State Championship.” Pickerington North High School Athletics, 8 June 2026, https://www.pnathletics.com/news/115<br>
+        <br>Information:<br>
+        Athletic.net. “School Records.” Athletic.net, https://www.athletic.net/trackandfield/SchoolRecords.aspx?SchoolID=8045. Accessed 2 Dec. 2026. <br>
+        Franklin County, Ohio. “Olentangy Track Team Honored for State Championship.” Franklin County, Ohio, July 2026, https://www.franklincountyohio.gov/County-Government/County-News/Franklin-Almanac/Almanac-News/7-2026/Olentangy-Track-Team-Honored-for-State-Championship<br>
+      </p>
+      <a class="button" href="contact.html"></a>
+    </section>
+    	<footer>©2026 Jessica Jonah</footer>
+</body>
+</html>

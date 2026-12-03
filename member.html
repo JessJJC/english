@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Track Team</title>
+  <style>
+    :root {
+      --blue: #3552a0;
+      --gold: #e2d636;
+      --gold-text: #806f00;
+      --cream: #f8f6ef;
+      --white: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #20283a;
+      background: var(--cream);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+    }
+
+    /* Header and navigation */
+    header {
+      width: 100%;
+      background: var(--white);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .nav-wrap {
+      width: min(1120px, 92%);
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand img {
+      display: block;
+      width: 120px;
+      height: 62px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--gold-text);
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--blue);
+    }
+
+    /* Membership form */
+    main {
+      width: min(560px, calc(100% - 48px));
+      margin: auto;
+      padding: 48px;
+      background: var(--white);
+      border-top: 5px solid var(--gold);
+      box-shadow: 0 12px 36px rgb(25 39 52 / 9%);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--blue);
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .intro {
+      margin: 18px 0 28px;
+      color: #526170;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input,
+    button {
+      min-height: 48px;
+      border-radius: 3px;
+      font: inherit;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 0 13px;
+      border: 1px solid #b9c2ca;
+    }
+
+    input:focus-visible,
+    button:focus-visible,
+    nav a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    button {
+      padding: 0 18px;
+      border: 0;
+      background: var(--gold);
+      color: var(--blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #d3c729;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 720px) {
+      .nav-wrap {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 0;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        margin: 24px auto;
+        padding: 32px 24px;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="images/base.png" alt="Olentangy &amp; Gold">
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="events.html">Events</a>
+        <a href="history.html">History</a>
+        <a href="member.html" aria-current="page">Memberships</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">Track &amp; Field</p>
+    <h1>Join the team</h1>
+    <p class="intro">
+      Interested in running with us? Leave your email and we’ll be in touch
+      with details about joining the track team.
+    </p>
+
+    <form action="#" method="get">
+      <label for="email">Email address</label>
+      <div class="form-row">
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        >
+        <button type="submit">Get in touch</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

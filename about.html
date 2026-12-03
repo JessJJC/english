@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About the OHS Track Team</title>
+  <style>
+    :root {
+      --blue: #3552a0;
+      --blue-light: #3552a0;
+      --gold: #e2d636;
+      --cream: #f8f6ef;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: #20283a;
+      background: var(--cream);
+      font-family: Arial, Courier New;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+
+    .nav-wrap {
+      width: min(1120px, 92%);
+      margin: auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+
+    .hero {
+      min-height: 480px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(10, 30, 65, .82), rgba(10, 30, 65, .32)),
+        url("images/hero.jpg") center/cover,
+        var(--blue-light);
+    }
+
+    .hero-content {
+      width: min(760px, 90%);
+      padding: 70px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: bold;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: Georgia, serif; }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(2.5rem, 7vw, 4.8rem);
+      line-height: 1.08;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 18px auto 28px;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      color: var(--blue);
+      background: var(--gold);
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #e6c95f; }
+
+    main {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-heading {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .section-intro {
+      max-width: 650px;
+      margin: 0 0 28px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid #e6e1d3;
+      border-radius: 6px;
+      box-shadow: 0 5px 16px rgba(16, 42, 86, .08);
+    }
+
+    .card-image {
+      min-height: 210px;
+      background-position: center;
+      background-size: cover;
+      background-color: #d9deea;
+    }
+
+    .card-content { padding: 20px; }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--blue);
+    }
+
+    .card a {
+      color: var(--blue-light);
+      font-weight: bold;
+    }
+
+    .callout {
+      margin-bottom: 68px;
+      padding: 38px;
+      color: var(--white);
+      background: var(--blue);
+      border-left: 6px solid var(--gold);
+      border-radius: 5px;
+    }
+
+    .callout h2 { margin-top: 0; color: var(--gold); }
+
+    footer {
+      padding: 24px 4%;
+      color: var(--white);
+      background: #0b1d3a;
+      text-align: center;
+    }
+
+        .about-intro {
+      padding: 52px 0 24px;
+      text-align: center;
+    }
+
+    .about-intro p {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin: 24px 0 56px;
+    }
+
+    .video-card {
+      overflow: hidden;
+      background: var(--white);
+      border-top: 5px solid var(--gold);
+      border-radius: 6px;
+      box-shadow: 0 5px 16px rgba(16, 42, 86, .08);
+    }
+
+    .video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #101a2d;
+      object-fit: cover;
+    }
+
+    .video-card div { padding: 18px 20px; }
+    .video-card h3 { margin: 0 0 6px; color: var(--blue); }
+
+    .team-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+
+    .highlight {
+      padding: 20px;
+      background: #fff;
+      border-left: 4px solid var(--blue);
+      border-radius: 4px;
+    }
+
+    .highlight h3 { margin: 0 0 6px; color: var(--blue); }
+
+    .events-banner {
+      margin-bottom: 68px;
+      padding: 30px;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .events-banner h2 { margin: 0 0 8px; color: var(--gold); }
+
+    @media (max-width: 720px) {
+      .video-grid,
+      .team-highlights { grid-template-columns: 1fr; }
+    }
+    header {
+      color: var(--blue);
+      background: var(--white);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .brand img {
+      display: block;
+      width: 210px;
+      height: 110px;
+      object-fit: contain;
+    }
+
+    nav a {
+      color: #947600;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--blue);
+    }
+
+                /* ...existing code... */
+            .video-card > div:not(.slideshow) { padding: 18px 20px; }
+        
+            .slideshow {
+              position: relative;
+              overflow: hidden;
+              background: #101a2d;
+            }
+        
+            .slideshow .slide {
+              display: none;
+              width: 100%;
+              aspect-ratio: 16 / 9;
+              object-fit: cover;
+            }
+        
+            .slideshow .slide.is-active { display: block; }
+        
+            .slideshow-button {
+              position: absolute;
+              top: 50%;
+              padding: 8px 12px;
+              color: white;
+              background: rgba(11, 29, 58, .8);
+              border: 0;
+              border-radius: 4px;
+              cursor: pointer;
+              transform: translateY(-50%);
+            }
+        
+            .slideshow-button.prev { left: 10px; }
+            .slideshow-button.next { right: 10px; }
+        /* ...existing code... */
+    
+  </style>
+</head>
+
+  
+
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="images/base.png" alt="Olentangy & Gold">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="events.html">Events</a>
+        <a href="history.html">History</a>
+        <a href="member.html">Memberships</a>
+      </nav>
+    </div>
+  </header>
+<!-- Replace the existing <main>...</main> with this -->
+  <main>
+    <section class="about-intro">
+      <p class="eyebrow">One team. Every stride.</p>
+      <h1 class="section-heading">About OHS Track</h1>
+      <p>Meet the team through a few moments from practice, competition, and life on the track.</p>
+    </section>
+
+    <section class="video-grid" aria-label="Track team videos">
+      <article class="video-card">
+        <div class="slideshow" aria-label="Practice day photos">
+          <img class="slide is-active" src="images/practice-1.jpeg" alt="Track team practicing">
+          <img class="slide" src="images/practice-2.jpeg" alt="Team members training">
+          <img class="slide" src="images/practice-3.png" alt="Athletes practicing their events">
+          <button class="slideshow-button prev" type="button" aria-label="Previous photo">‹</button>
+          <button class="slideshow-button next" type="button" aria-label="Next photo">›</button>
+        </div>
+        <div>
+          <h3>Practice</h3>
+          <p>On practice days, the boys and girls would run 2 laps of the track, then split up.
+            The girls' track coach would lead the girls in some stretches while talking about what the week would look like.
+            The boys too. After stretches, everyone could divide up into the events to practice for them.
+            One day out of the week every event would be required to do lifting, which was indoors in our school lifting gym.
+            There would be exercises and stretches designed for our events, and we would do these after the laps and stretches as a team.
+        </p>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="slideshow" aria-label="Meet highlights video and photos">
+          <video class="slide is-active" controls playsinline poster="images/meet-poster.jpg">
+            <source src="videos/meet-highlights.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+          <img class="slide" src="images/meet-1.png" alt="OHS athletes competing at a meet">
+          <img class="slide" src="images/meet-2.png" alt="Track teammates supporting one another">
+          <button class="slideshow-button prev" type="button" aria-label="Previous slide">‹</button>
+          <button class="slideshow-button next" type="button" aria-label="Next slide">›</button>
+        </div>
+        <div>
+          <h3>Meet Highlights</h3>
+          <p>Our main goal for the track team would be to accumulate more points for our team during meets.
+            Before every meet, we would start at the track and do our warmup--2 laps--and then proceed to 
+            our events section to do a few practice shots or stretches before the meet commences. Everyone at
+            their event against the other school or schools present. We would also wear our uniforms during our meets.
+            Every school had unique uniforms ours were white, gold and blue with tangy written on it, paired with dark blue 
+            shorts which we got ourselves. To get a live feed of how many points we are 
+            gaining throughout the meet, you can go on our website:             
+            <p>Follow live meet scores and recaps on
+              <a href="https://www.athletic.net/team/8045/track-and-field-outdoor/2027"
+                 target="_blank" rel="noopener noreferrer">Athletic.net</a>.
+            </p>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="team-highlights" aria-label="Track team highlights">
+      <article class="highlight">
+        <h3>All paces welcome</h3>
+        <p>There are many events and ways to get involved, whether you are new to track or experienced.</p>
+      </article>
+      <article class="highlight">
+        <h3>Stronger together</h3>
+        <p>Teammates encourage one another through practices, meets, and personal goals. 
+            PR(Personal Record), SB(Season Best), PB(Personal Best)
+        </p>
+      </article>
+      <article class="highlight">
+        <h3>Every event matters</h3>
+        <p>Sprints, distance, jumps, and throws all help make up the team.</p>
+      </article>
+    </section>
+
+    <section class="events-banner">
+      <h2>Curious about the track events?</h2>
+      <p>Check out meets and team events.</p>
+      <a class="button" href="events.html">Go to Events</a>
+    </section>
+  </main>
+
+  <main>
+    <section class="section">
+      <h2 class="section-heading">Explore</h2>
+      <p class="section-intro">Share highlights and guide visitors to the most important parts of your website.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-image" style="background-image: url('images/history.jpg')"></div>
+          <div class="card-content">
+            <h3>Our Story</h3>
+            <p>History of OHS Track Team.</p>
+            <a href="history.html">Learn more</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-image" style="background-image: url('images/gallery.jpg')"></div>
+          <div class="card-content">
+            <h3>Photo Gallery</h3>
+            <p>Showcase photos, artwork, products, or memorable moments.</p>
+            <a href="gallery.html">View gallery</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-image" style="background-image: url('images/feature-1.jpeg')"></div>
+          <div class="card-content">
+            <h3>Membership</h3>
+            <p>Want to join the track team?</p>
+            <a href="member.html">See how</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="callout">
+      <h2>Citations</h2>
+      <p>
+        <br>Images: <br>
+        “Gallery Wall Design Inspiration.” Beautiful Habitat, https://beautifulhabitat.com/gallery-wall-design-inspiration/. Accessed 2 Dec. 2026.<br>
+        Olentangy Local School District. Olentangy Athletics, https://www.olentangyathletics.com/. Accessed 2 Dec. 2026.
+        Olentangy High School. “@ohsbraves_olsd.” Instagram, https://www.instagram.com/ohsbraves_olsd/. Accessed 2 Dec. 2026.
+        </p>
+      <a class="button" href="contact.html"></a>
+    </section>
+  </main>
+
+<script>
+    document.querySelectorAll(".slideshow").forEach((slideshow) => {
+      const slides = [...slideshow.querySelectorAll(".slide")];
+      let current = 0;
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("is-active", i === current);
+        });
+      }
+
+      slideshow.querySelector(".prev").addEventListener("click", () => showSlide(current - 1));
+      slideshow.querySelector(".next").addEventListener("click", () => showSlide(current + 1));
+    });
+  </script>
+	<footer>©2026 Jessica Jonah</footer>
+</body>
+</html>

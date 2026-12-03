@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Explore a collection of photographs and stories from our gallery.">
+	<title>Gallery</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--ink: #20231f;
+			--muted: #6c716b;
+			--paper: #f8f8f5;
+			--accent: #516b55;
+            --blue: #3552a0;
+            --gold: #e2d636;
+            --white: #fff;
+		}
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			background: var(--paper);
+			color: var(--ink);
+			font-family: Arial, Helvetica, sans-serif;
+			line-height: 1.5;
+		}
+		a { color: inherit; text-decoration: none; }
+		.site-header {
+			min-height: 76px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			padding: 18px max(6vw, 24px);
+			border-bottom: 1px solid #e6e7e1;
+			background: #fff;
+		}
+		.brand { font-size: 1.15rem; font-weight: 700; letter-spacing: .04em; }
+		nav { display: flex; flex-wrap: wrap; gap: 28px; }
+		nav a { color: #555b54; font-size: .94rem; }
+		nav a:hover, nav a[aria-current="page"] { color: var(--accent); }
+		main { width: min(1120px, 88%); margin: 0 auto; padding: 68px 0 84px; }
+		.intro { max-width: 650px; margin-bottom: 38px; }
+		.eyebrow {
+			margin: 0 0 10px;
+			color: var(--accent);
+			font-size: .76rem;
+			font-weight: 700;
+			letter-spacing: .16em;
+			text-transform: uppercase;
+		}
+		h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 400; line-height: 1.08; }
+		.intro p:last-child { margin: 16px 0 0; color: var(--muted); font-size: 1.05rem; }
+		.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 24px; }
+		.gallery-card { min-width: 0; }
+		.gallery-card img {
+			display: block;
+			width: 100%;
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+			background: #e7e8e2;
+		}
+		.gallery-card h2 {
+			margin: 13px 0 0;
+			font-family: Georgia, 'Times New Roman', serif;
+			font-size: 1.35rem;
+			font-weight: 400;
+		}
+		.gallery-card p { margin: 5px 0 0; color: var(--muted); font-size: .92rem; }
+		footer { padding: 24px; border-top: 1px solid #e6e7e1; color: var(--muted); text-align: center; font-size: .88rem; }
+		@media (max-width: 760px) {
+			.site-header { align-items: flex-start; flex-direction: column; }
+			nav { gap: 18px; }
+			main { padding-top: 48px; }
+			.gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
+		}
+		@media (max-width: 480px) {
+			.gallery-grid { grid-template-columns: 1fr; }
+			.gallery-card img { aspect-ratio: 5 / 4; }
+		}
+        /* ===== HEADER AND NAVIGATION ===== */
+header {
+  color: var(--blue);
+  background: var(--white);
+  border-bottom: 4px solid var(--gold);
+}
+
+.nav-wrap {
+  width: min(1120px, 92%);
+  margin: auto;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 210px;
+  height: 110px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: #947600;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--blue);
+}
+
+.callout {
+      margin-bottom: 68px;
+      padding: 38px;
+      color: var(--white);
+      background: var(--blue);
+      border-left: 6px solid var(--gold);
+      border-radius: 5px;
+    }
+
+    .callout h2 { margin-top: 0; color: var(--gold); }
+	</style>
+</head>
+<body>
+	<header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="images/base.png" alt="Olentangy & Gold">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="events.html">Events</a>
+        <a href="history.html">History</a>
+        <a href="member.html">Memberships</a>
+      </nav>
+    </div>
+  </header>
+
+	<main>
+		<section class="intro" aria-labelledby="page-title">
+			<p class="eyebrow">A look around</p>
+			<h1 id="page-title">The Gallery</h1>
+			<p>A collection of meets, practice and all what makes up the track team.</p>
+		</section>
+
+		<section class="gallery-grid" aria-label="Gallery photographs">
+			<article class="gallery-card">
+				<img src="images/gallery-1.png" alt="run" loading="lazy">
+				<h2>Longer runs</h2>
+				<p>One of the juniors participating in th 1200(3 mile run).</p>
+			</article>
+			<article class="gallery-card">
+				<img src="images/gallery-2.png" alt="run" loading="lazy">
+				<h2>Placing podium</h2>
+				<p>4 x 4 team placing 3rd.</p>
+			</article>
+			<article class="gallery-card">
+				<img src="images/gallery-3.png" alt="run" loading="lazy">
+				<h2>Hurdles</h2>
+				<p>Freedom Relays.</p>
+			</article>
+			<article class="gallery-card">
+				<img src="images/gallery-4.png" alt="Wide open countryside beneath a bright sky" loading="lazy">
+				<h2>More Hurdles</h2>
+				<p>Freedon Relays at Liberty.</p>
+			</article>
+			<article class="gallery-card">
+				<img src="images/gallery-5.png" alt="Ocean waves rolling toward the shore" loading="lazy">
+				<h2>Podium</h2>
+				<p>Team getting 2nd at the relays.</p>
+			</article>
+			<article class="gallery-card">
+				<img src="images/gallery-6.png" alt="Green rolling hills stretching into the distance" loading="lazy">
+				<h2>The moment before the run</h2>
+				<p>Soft hills under an open sky.</p>
+			</article>
+		</section>
+	</main>
+    <section class="callout">
+      <h2>Citations</h2>
+      <p>
+        <br>Images and Information:<br>
+        Olentangy High School. “@ohsbraves_olsd.” Instagram, https://www.instagram.com/ohsbraves_olsd/. Accessed 2 Dec. 2026.
+        
+      </p>
+      <a class="button" href="contact.html"></a>
+    </section>
+	<footer>©2026 Jessica Jonah</footer>
+</body>
+</html>
