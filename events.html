@@ -3,89 +3,138 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>English Events</title>
-	<link rel="stylesheet" href="../css/header.css">
-	<link rel="stylesheet" href="../css/style.css">
+	<link rel="icon" type="image/png" href="images/base.png">
+	<title>Track Events</title>
 	<style>
-        :root {
-      --blue: #3552a0;
-      --gold: #e2d636;
-      --gold-text: #806f00;
-      --cream: #f8f6ef;
-      --white: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #20283a;
-      background: var(--cream);
-    }
+		:root {
+			--blue: #183b5b;
+			--blue-dark: #102b43;
+			--gold: #e2d636;
+			--gold-text: #716600;
+			--cream: #f6f7f4;
+			--white: #fff;
+			--ink: #263445;
+			--muted: #596777;
+			font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+			color: var(--ink);
+			background: var(--cream);
+		}
 
-		.events-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-		.events-intro { max-width: 720px; margin-bottom: 2.5rem; }
-		.event-section { margin: 3rem 0; }
-		.event-section h2 { margin-bottom: 1.25rem; }
-		.event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
-		.event-card { overflow: hidden; border: 1px solid #dedede; border-radius: 10px; background: #fff; }
-		.event-card img { display: block; width: 100%; height: 190px; object-fit: cover; }
-		.event-card-content { padding: 1rem 1.1rem 1.25rem; }
-		.event-card h3 { margin: 0 0 .5rem; }
-		.event-card p { margin: 0; line-height: 1.6; }
-		@media (max-width: 600px) { .events-page { padding-top: 1.25rem; } .event-card img { height: 170px; } }
-        /* Header and navigation */
-    header {
-      width: 100%;
-      background: var(--white);
-      border-bottom: 4px solid var(--gold);
-    }
-
-    .nav-wrap {
-      width: min(1120px, 92%);
-      min-height: 76px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand img {
-      display: block;
-      width: 120px;
-      height: 62px;
-      object-fit: contain;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 20px;
-    }
-
-    nav a {
-      color: var(--gold-text);
-      font-family: Impact, "Arial Black", sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    nav a:hover,
-    nav a[aria-current="page"] {
-      color: var(--blue);
-    }
-
-    .callout {
-      margin-bottom: 68px;
-      padding: 38px;
-      color: var(--white);
-      background: var(--blue);
-      border-left: 6px solid var(--gold);
-      border-radius: 5px;
-    }
-
-    .callout h2 { margin-top: 0; color: var(--gold); }
-
+		* { box-sizing: border-box; }
+		body { margin: 0; background: var(--cream); line-height: 1.65; }
+		header { width: 100%; background: var(--white); border-bottom: 4px solid var(--gold); }
+		.nav-wrap {
+			width: min(1120px, 92%);
+			min-height: 76px;
+			margin: 0 auto;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+		}
+		.brand img { display: block; width: 210px;
+      height: 110px; object-fit: contain; }
+		nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 20px; }
+		nav a {
+			position: relative;
+			padding: .35rem 0;
+			color: var(--gold-text);
+			font-family: Impact, "Arial Black", sans-serif;
+			font-size: .95rem;
+			letter-spacing: .04em;
+			text-decoration: none;
+			text-transform: uppercase;
+			transition: color .2s ease;
+		}
+		nav a::after {
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			height: 2px;
+			background: var(--gold);
+			content: "";
+			transform: scaleX(0);
+			transform-origin: left;
+			transition: transform .2s ease;
+		}
+		nav a:hover, nav a:focus-visible, nav a[aria-current="page"] { color: var(--blue); }
+		nav a:hover::after, nav a:focus-visible::after, nav a[aria-current="page"]::after { transform: scaleX(1); }
+		.events-page { width: min(1120px, 92%); margin: 0 auto; padding: 3rem 0 4rem; }
+		.events-intro {
+			max-width: 850px;
+			margin: 0 auto 3.5rem;
+			padding: clamp(1.5rem, 5vw, 3.25rem);
+			border-left: 6px solid var(--gold);
+			border-radius: 14px;
+			background: var(--blue);
+			box-shadow: 0 16px 36px rgb(16 43 67 / 15%);
+			color: var(--white);
+			animation: rise-in .7s ease-out both;
+		}
+		h1, h2, h3 {
+			font-family: Georgia, "Times New Roman", serif;
+			line-height: 1.2;
+		}
+		.events-intro h1 { margin: 0 0 1rem; color: var(--gold); font-size: clamp(2rem, 5vw, 3rem); }
+		.events-intro p { margin: 0; color: #f2f5f8; font-size: 1.05rem; }
+		.event-section { margin: 3.5rem 0; }
+		.event-section > h2, .event-order h2 {
+			margin: 0 0 .75rem;
+			color: var(--blue);
+			font-size: clamp(1.5rem, 3vw, 2rem);
+		}
+		.event-section > p { max-width: 800px; margin: 0 0 1.5rem; color: var(--muted); }
+		.event-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.25rem; }
+		.event-card {
+			overflow: hidden;
+			border: 1px solid #e0e5e9;
+			border-radius: 14px;
+			background: var(--white);
+			box-shadow: 0 5px 16px rgb(16 43 67 / 7%);
+			animation: rise-in .55s ease-out both;
+			transition: transform .22s ease, box-shadow .22s ease;
+		}
+		.event-card:nth-child(2) { animation-delay: .06s; }
+		.event-card:nth-child(3) { animation-delay: .12s; }
+		.event-card:nth-child(4) { animation-delay: .18s; }
+		.event-card:nth-child(5) { animation-delay: .24s; }
+		.event-card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgb(16 43 67 / 14%); }
+		.event-card img { display: block; width: 100%; height: 195px; object-fit: cover; }
+		.event-card-content { padding: 1.1rem 1.2rem 1.35rem; }
+		.event-card h3 { margin: 0 0 .6rem; color: var(--blue); font-size: 1.2rem; }
+		.event-card p { margin: 0; color: var(--muted); line-height: 1.65; }
+		.event-order { margin: 4rem 0 0; }
+		.event-order > p { max-width: 800px; margin: 0 0 1.25rem; color: var(--muted); }
+		.table-scroll { overflow-x: auto; border: 1px solid #dce3e8; border-radius: 12px; background: var(--white); box-shadow: 0 8px 24px rgb(16 43 67 / 8%); }
+		.event-order table { width: 100%; border-collapse: collapse; text-align: left; }
+		.event-order caption { padding: 1rem; color: var(--muted); text-align: left; }
+		.event-order th, .event-order td { padding: .8rem 1rem; border-bottom: 1px solid #e6eaed; vertical-align: top; }
+		.event-order thead th { background: var(--blue); color: var(--white); font-size: .92rem; }
+		.event-order tbody tr:nth-child(even) { background: #f5f7f8; }
+		.event-order tbody th { width: 5rem; color: var(--blue); font-variant-numeric: tabular-nums; }
+		.field-events-cell { min-width: 210px; background: #fbfae9; }
+		.field-events-cell ul { margin: 0; padding-left: 1.2rem; }
+		.field-events-cell li + li { margin-top: .35rem; }
+		@keyframes rise-in {
+			from { opacity: 0; transform: translateY(16px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		@media (max-width: 680px) {
+			.nav-wrap { flex-direction: column; justify-content: center; gap: .25rem; padding: .5rem 0 1rem; }
+			nav { justify-content: center; gap: .25rem 1rem; }
+			.events-page { padding-top: 1.5rem; }
+			.events-intro { margin-bottom: 2.5rem; }
+			.event-section { margin: 2.75rem 0; }
+			.event-card img { height: 180px; }
+			.event-order th, .event-order td { padding: .7rem; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+			.event-card:hover { transform: none; }
+		}
 	</style>
+	<link rel="stylesheet" href="site-components.css">
 </head>
 <body>
 	<header>
@@ -115,79 +164,217 @@
 		</div>
 
 		<section class="event-section" aria-labelledby="literary-title">
-			<h2 id="literary-title">1. Sprint & Hurdles</h2>
+			<h2 id="literary-title">1. Sprints &amp; Hurdles</h2>
             <p>Sprints and hurdles are short-distance, high-speed races run entirely in assigned lanes.</p>
 			<div class="event-grid">
 				<article class="event-card">
 					<img src="images/100.jpg" alt="100 meter dash">
 					<div class="event-card-content"><h3>100-Meter Dash</h3>
                         <p>
-                             A straightaway sprint testing pure top-end speed. Athletes use starting blocks, and a false start results in immediate disqualification.
+                             This straightaway sprint tests pure top-end speed. Athletes use starting blocks, and a false start results in immediate disqualification.
                         </p></div>
 				</article>
 				<article class="event-card">
-					<img src="" alt="200 meter Dash">
+					<img src="images/200.jpg" alt="200 meter Dash">
 					<div class="event-card-content"><h3>200-Meter Dash</h3>
                         <p>
-                            Half a lap around a standard 400m outdoor track, starting on the curve and finishing on the home straightaway.
+                            The race covers half a lap around a standard 400-meter outdoor track. It starts on the curve and finishes on the home straightaway.
+                        </p></div>
+				</article>
+                <article class="event-card">
+					<img src="images/400.jpg" alt="400 meter Dash">
+					<div class="event-card-content"><h3>400-Meter Dash</h3>
+                        <p>
+                            One full lap around the track. Often called a "long sprint," it requires managing speed and lactic acid buildup while staying in a single lane for the entire race.
+                        </p></div>
+				</article>
+                <article class="event-card">
+					<img src="images/100m.jpg" alt="100m / 110m High Hurdles">
+					<div class="event-card-content"><h3>100m / 110m High Hurdles</h3>
+                        <p>
+                            These sprint hurdle races are run on the straightaway, with 10 hurdles per lane. Girls run 100 meters (33-inch hurdles), and boys run 110 meters (39-inch hurdles). Knocking over a hurdle is legal unless an athlete intentionally knocks it over with a hand or foot.
+                        </p>
+                    </div>
+                </article>
+                <article class="event-card">
+					<img src="images/300.jpg" alt="300-Meter Low/Intermediate Hurdles">
+					<div class="event-card-content"><h3>300-Meter Low/Intermediate Hurdles</h3>
+                        <p>
+                            This hurdle race spans three-quarters of the track and includes eight hurdles. Girls clear 30-inch hurdles, and boys clear 36-inch hurdles.
                         </p></div>
 				</article>
 			</div>
 		</section>
 
 		<section class="event-section" aria-labelledby="poetry-title">
-			<h2 id="poetry-title">2. Poetry and Spoken Word</h2>
+			<h2 id="poetry-title">2. Middle- and Long-Distance Events</h2>
+            <p>
+                Distance races require pacing, endurance, and race tactics. Runners start behind a curved waterfall line (or in alleys) and can cut in toward the inside lane immediately or after the first curve.
+            </p>
 			<div class="event-grid">
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Notebook and pen on a desk">
-					<div class="event-card-content"><h3>Poetry Workshop</h3><p>Experiment with imagery, rhythm, and form while developing an original poem in a supportive group.</p></div>
+					<img src="images/800.jpg" alt="800 meter run">
+					<div class="event-card-content"><h3>800-Meter Run</h3>
+                        <p>
+                            The race covers two laps around the track. Athletes start in lanes for the first curve before breaking for the inside rail. It blends sprinting speed with aerobic endurance.
+                        </p></div>
 				</article>
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Speaker addressing an audience">
-					<div class="event-card-content"><h3>Open Mic</h3><p>Take the stage to perform a poem, monologue, or short piece—or simply enjoy listening to others.</p></div>
+					<img src="images/1600.jpg" alt="1600 meter run">
+					<div class="event-card-content"><h3>1600-Meter Run</h3><p>
+                        The race covers four full laps. It is often called the "mile," although it is slightly shorter than a true 1,609-meter mile.
+                    </p></div>
+				</article>
+                <article class="event-card">
+					<img src="images/3200.jpg" alt="3200 meter run">
+					<div class="event-card-content"><h3>3200-Meter Run</h3><p>
+                        The race covers eight full laps (roughly two miles). It is the longest individual event in high school outdoor track and rewards consistent pacing and late-race kicks.
+                    </p></div>
 				</article>
 			</div>
 		</section>
 
 		<section class="event-section" aria-labelledby="bookclub-title">
-			<h2 id="bookclub-title">3. Book Clubs</h2>
+			<h2 id="bookclub-title">3. Relays</h2>
+            <p>
+                Relay teams consist of four runners who pass a hollow metal baton within a designated 30-meter exchange zone. A dropped baton may be picked up as long as doing so does not impede other runners; passing outside the zone results in disqualification.
+
+            </p>
 			<div class="event-grid">
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Books arranged on a table">
-					<div class="event-card-content"><h3>Monthly Book Circle</h3><p>Read a selected book and share your perspectives on its characters, themes, and memorable passages.</p></div>
+					<img src="images/4100.jpg" alt="4x100 Meter Relay">
+					<div class="event-card-content"><h3>4x100-Meter Relay</h3>
+                        <p>
+                             Each runner sprints 100 meters, adding up to one full lap for the team. Teams stay in their lanes the entire race and use "blind" handoffs, where the outgoing runner takes the baton without looking back.
+                        </p></div>
 				</article>
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Reader enjoying a book by a window">
-					<div class="event-card-content"><h3>Read Together</h3><p>Bring a book you enjoy for a quiet reading session followed by informal recommendations.</p></div>
+					<img src="images/4200.jpg" alt="4x200 Meter Relay">
+					<div class="event-card-content"><h3>4x200-Meter Relay</h3>
+                        <p>
+                            Each runner sprints 200 meters, adding up to two laps for the team. The first two runners stay in lanes, and the third runner cuts to the inside rail after the first curve.
+                        </p></div>
+				</article>
+                <article class="event-card">
+					<img src="images/4400.jpg" alt="4x400 Meter Relay">
+					<div class="event-card-content"><h3>4x400-Meter Relay</h3>
+                        <p>
+                            Each runner completes one full 400-meter lap, for four laps total. This is typically the final event of the meet and uses a three-turn stagger before runners break for the inside lane.
+                        </p></div>
+				</article>
+                <article class="event-card">
+					<img src="images/4800.jpg" alt="4x800 Meter Relay">
+					<div class="event-card-content"><h3>4x800-Meter Relay</h3>
+                        <p>
+                             Each runner completes two laps (eight laps total). It is the opening running event at OHSAA meets and uses visual handoffs.
+                        </p></div>
 				</article>
 			</div>
 		</section>
 
 		<section class="event-section" aria-labelledby="debate-title">
-			<h2 id="debate-title">4. Debate and Public Speaking</h2>
+			<h2 id="debate-title">4. Jumping Events</h2>
+            <p>
+                Field events take place concurrently with running events. Except in vertical jumps, athletes typically get three preliminary attempts, and the top performers advance to three final attempts.
+
+            </p>
 			<div class="event-grid">
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Person speaking to a seated audience">
-					<div class="event-card-content"><h3>Friendly Debate</h3><p>Practice building clear arguments, listening closely, and responding thoughtfully to different viewpoints.</p></div>
+					<img src="images/h1.jpg" alt="High Jump">
+					<div class="event-card-content"><h3>High Jump</h3>
+                        <p>
+                             Athletes jump unassisted over a horizontal bar using the "Fosbury Flop" technique, landing on a thick foam mat. Competitors get three attempts at each height; three consecutive misses eliminate them.
+                        </p></div>
 				</article>
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Small group collaborating around a table">
-					<div class="event-card-content"><h3>Speech Practice</h3><p>Develop confidence and presentation skills with short talks, peer feedback, and helpful exercises.</p></div>
+					<img src="images/h2.jpg" alt="Pole Vault">
+					<div class="event-card-content"><h3>Pole Vault</h3>
+                        <p>
+                            Athletes use a flexible fiberglass or carbon-fiber pole to launch themselves over a high bar. Like the high jump, three consecutive misses eliminate a vaulter.
+                        </p></div>
+				</article>
+                <article class="event-card">
+					<img src="images/h3.jpg" alt="Long Jump">
+					<div class="event-card-content"><h3>Long Jump</h3>
+                        <p>
+                            Athletes sprint down a runway and leap from a wooden takeoff board into a sand pit. Distance is measured from the front edge of the board to the closest mark made in the sand. Stepping past the board is a foul.
+                        </p></div>
+				</article>
+                <article class="event-card">
+					<img src="images/h4.jpg" alt="Triple Jump">
+					<div class="event-card-content"><h3>Triple Jump</h3>
+                        <p>
+                            This event is often called the "hop, step, and jump." Athletes sprint down the runway and execute a hop (landing on the same foot), a step (landing on the opposite foot), and a jump into the sand pit.
+                        </p></div>
 				</article>
 			</div>
 		</section>
 
 		<section class="event-section" aria-labelledby="writing-title">
-			<h2 id="writing-title">5. Creative Writing</h2>
+			<h2 id="writing-title">5. Throwing Events</h2>
+            <p>
+                Throwers compete inside a concrete circle and must exit through the back half after their implement lands to avoid a foul. Throws must also land within a marked wedge-shaped sector.
+
+            </p>
 			<div class="event-grid">
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Writing notebook with a pen">
-					<div class="event-card-content"><h3>Story Lab</h3><p>Turn a prompt into a short story by exploring setting, character, and the choices that move a plot forward.</p></div>
+					<img src="images/t1.jpg" alt="Shot put">
+					<div class="event-card-content"><h3>Shot Put</h3>
+                        <p>
+                            Athletes push (not throw) a heavy metal ball from the shoulder using either a linear "glide" or a rotational "spin" technique. Boys throw a 12-pound shot; girls throw a 4-kilogram (8.8-pound) shot.
+                        </p></div>
 				</article>
 				<article class="event-card">
-					<img src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Notebook open beside a cup of coffee">
-					<div class="event-card-content"><h3>Writing and Feedback</h3><p>Bring a piece of writing, exchange constructive feedback, and leave with ideas for your next draft.</p></div>
+					<img src="images/t2.jpg" alt="Discus">
+					<div class="event-card-content"><h3>Discus</h3>
+                        <p>
+                            Athletes spin inside a netted throwing cage to sling a heavy, lens-shaped disc. Boys throw a 1.6-kilogram discus; girls throw a 1-kilogram discus.
+                        </p></div>
 				</article>
+			</div>
+		</section>
+
+		<section class="event-order" aria-labelledby="event-order-title">
+			<h2 id="event-order-title">Standard Meet Event Order</h2>
+			<p>The running events follow this order. Field events take place concurrently and do not have a fixed place in the running-event sequence.</p>
+			<div class="table-scroll">
+				<table>
+					<caption>Standard outdoor track meet running order and concurrent field events</caption>
+					<thead>
+						<tr>
+							<th scope="col">Order</th>
+							<th scope="col">Running event</th>
+							<th scope="col">Concurrent field events (no fixed order)</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">1</th>
+							<td>4x800-Meter Relay</td>
+							<td class="field-events-cell" rowspan="12">
+								<ul>
+									<li>High Jump</li>
+									<li>Pole Vault</li>
+									<li>Long Jump</li>
+									<li>Triple Jump</li>
+									<li>Shot Put</li>
+									<li>Discus</li>
+								</ul>
+							</td>
+						</tr>
+						<tr><th scope="row">2</th><td>100m / 110m High Hurdles</td></tr>
+						<tr><th scope="row">3</th><td>100-Meter Dash</td></tr>
+						<tr><th scope="row">4</th><td>4x200-Meter Relay</td></tr>
+						<tr><th scope="row">5</th><td>1600-Meter Run</td></tr>
+						<tr><th scope="row">6</th><td>4x100-Meter Relay</td></tr>
+						<tr><th scope="row">7</th><td>400-Meter Dash</td></tr>
+						<tr><th scope="row">8</th><td>300-Meter Low/Intermediate Hurdles</td></tr>
+						<tr><th scope="row">9</th><td>800-Meter Run</td></tr>
+						<tr><th scope="row">10</th><td>200-Meter Dash</td></tr>
+						<tr><th scope="row">11</th><td>3200-Meter Run</td></tr>
+						<tr><th scope="row">12</th><td>4x400-Meter Relay</td></tr>
+					</tbody>
+				</table>
 			</div>
 		</section>
 	</main>
@@ -196,9 +383,30 @@
       <p>
         <br>Images: <br>
         “100 Metres at the Olympics.” Wikipedia, Wikimedia Foundation, https://en.wikipedia.org/wiki/100_metres_at_the_Olympics. Accessed 2 Dec. 2026.<br>
-
+        “400 Meter Training from Supertraining.” SpeedEndurance, 4 July 2007, https://speedendurance.com/2007/07/04/400-meter-training-from-supertraining/. Accessed 3 Dec. 2026.<br>
+        Rowbottom, Mike. “Holloway Wins Dramatic 110m Hurdles Final – IAAF World Athletics Championships Doha 2019.” World Athletics, 2 Oct. 2019, https://worldathletics.org/news/report/world-championships-doha-2019-holloway-asher.<br>
+        “How to Run the 300m Hurdles.” YouTube, uploaded by [Channel Name], [Upload Date], https://www.youtube.com/watch?v=1pAUXlOGb90 <br>
+        “800 Metres.” Wikipedia, Wikimedia Foundation, https://en.wikipedia.org/wiki/800_metres. Accessed 3 Dec. 2026.<br>
+        Klein, Gary. “U.S. Men’s Track Team Wins Gold in 1,600-Meter Relay.” Los Angeles Times, 7 Aug. 2021, https://www.latimes.com/sports/olympics/story/2021-08-07/us-wins-gold-in-mens-1600-meter-relay-track.<br>
+        Neugebauer, Dunn. “The Patience, Persistence, and Pains of the 3200-Meter Run.” MileSplit GA, 21 June 2022, https://ga.milesplit.com/articles/316309/the-patience-persistence-and-pains-of-the-3200-meter-run.<br>
+        “4x100 Metres Relay.” World Athletics, https://worldathletics.org/disciplines/relays/4x100-metres-relay. Accessed 3 Dec. 2026.<br>
+        Mulkeen, Jon. “Preview: Men's and Women's 4x200m Relay – IAAF World Relays Yokohama 2019.” World Athletics, 8 May 2019, https://worldathletics.org/news/preview/preview-mens-and-womens-4x200-relay-iaaf-worl <br>
+        “4x400 Metres Relay.” World Athletics, https://worldathletics.org/disciplines/relays/4x400-metres-relay. Accessed 3 Dec. 2026.<br>
+        “Boys 4 x 800 Meter Relay Finals Class 1A.” YouTube, uploaded by YurView Kansas, July 27, 2017, https://www.youtube.com/watch?v=tCKnn1U2Vdk.<br>
+        “High Jump.” World Athletics, https://worldathletics.org/disciplines/jumps/high-jump. Accessed 3 Dec. 2026.<br>
+        “Pole Vault.” Wikipedia, Wikimedia Foundation, https://en.wikipedia.org/wiki/Pole_vault. Accessed 3 Dec. 2026.<br>
+        “Long Jump.” World Athletics, https://worldathletics.org/disciplines/jumps/long-jump. Accessed 3 Dec. 2026.<br>
+        “Triple Jump.” World Athletics, https://worldathletics.org/disciplines/jumps/triple-jump. Accessed 3 Dec. 2026.<br>
+        “Shot Put.” World Athletics, https://worldathletics.org/disciplines/throws/shot-put. Accessed 3 Dec. 2026.<br>
+        Athletics Weekly. “The Second Biggest Discus Throw in History.” Facebook, https://www.facebook.com/athleticsweekly/posts/the-second-biggest-discus-throw-in-history-matt-denny-has-just-missed-out-on-myk/1232005485592714/. Accessed 3 Dec. 2026.<br>
+        <br>Information: <br>
+        Ohio High School Athletic Association. “Track & Field Tournament Information.” OHSAA, https://www.ohsaa.org/sports/track/tournament-info. Accessed 3 Dec. 2026.<br>
+        Athletic.net. “Event Records.” Athletic.net, https://www.athletic.net/TrackAndField/EventRecords.aspx?SchoolID=8045. Accessed 3 Dec. 2026.<br>
+        Ohio Association of Track and Cross Country Coaches. “Ohio Association of Track and Cross Country Coaches.” Facebook, https://www.facebook.com/oohstandf/. Accessed 3 Dec. 2026.<br>
+        “Event Order.” Baum’s Page, https://www.baumspage.com/hytek/help/eventorder.htm. Accessed 3 Dec. 2026.<br>
     </p>
-      <a class="button" href="contact.html"></a>
+      <span class="citation-decoration" aria-hidden="true"></span>
     </section>
+	<footer>©2026 Jessica Jonah</footer>
 </body>
 </html>

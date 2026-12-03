@@ -1,0 +1,38 @@
+.callout {
+	width: min(1120px, 92%);
+	margin: 0 auto 3rem;
+	padding: clamp(1.5rem, 4vw, 2.5rem);
+	border-left: 6px solid #e2d636;
+	border-radius: 14px;
+	background: #102b43;
+	box-shadow: 0 14px 32px rgb(16 43 67 / 13%);
+	color: #fff;
+}
+
+.callout h2 {
+	margin: 0 0 1rem;
+	color: #e2d636;
+}
+
+.callout p {
+	margin: 0;
+	color: #edf2f6;
+	line-height: 1.9;
+	overflow-wrap: anywhere;
+}
+
+.citation-decoration {
+	display: inline-block;
+	width: 44px;
+	height: 42px;
+	margin-top: 1rem;
+	border-radius: 4px;
+	background: #e2d636;
+}
+
+footer {
+	border-top: 1px solid #dedbd1;
+	padding: 24px 0;
+	color: #6f716a;
+	font-size: .8rem;
+}
